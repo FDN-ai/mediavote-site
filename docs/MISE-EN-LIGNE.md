@@ -1,5 +1,25 @@
 # Mise en ligne sur www.media-vote.com
 
+> ## ✅ FAIT LE 16/12/2026 — le site est en ligne sur https://www.media-vote.com/
+>
+> | Étape | État |
+> |---|---|
+> | TTL DNS abaissé de 86 400 s à 300 s | ✅ |
+> | `public/CNAME` = `www.media-vote.com` | ✅ |
+> | `www` → CNAME `fdn-ai.github.io` | ✅ |
+> | apex → les 4 A de GitHub Pages (l'ancien `213.186.33.5` est retiré) | ✅ |
+> | GitHub → Custom domain + Enforce HTTPS | ✅ certificat Let's Encrypt sur les deux noms |
+> | Zoho → URL de redirection `https://www.media-vote.com/merci/` | ✅ |
+> | OAuth App → Homepage URL `https://www.media-vote.com/` | ✅ |
+> | Page 404 et 163 redirections des anciennes adresses `/fr/…` | ✅ |
+> | Envoi de test du formulaire | ⏳ à faire avec l'accord de Mediavote |
+> | Search Console : soumettre le sitemap | ⏳ |
+> | Ancien hébergement MW-Concept | ⏳ toujours actif ; réclamer l'export avant toute résiliation |
+>
+> Les étapes détaillées ci-dessous sont conservées : elles documentent ce qui a été fait
+> et servent de référence pour un retour arrière ou une nouvelle bascule.
+
+
 État au 27/10/2026 : le site est construit et publié automatiquement par GitHub Actions depuis le dépôt
 `FDN-ai/mediavote-site` (compte GitHub de Mediavote), en **aperçu non indexable** sous
 `https://fdn-ai.github.io/mediavote-site/`. La mise en production consiste à brancher le nom de domaine :

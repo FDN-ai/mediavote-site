@@ -37,8 +37,12 @@ Le champ leurre et l'horodatage du site restent actifs en plus ; Turnstile (ci-d
 
 ## À la mise en ligne sur media-vote.com
 
-Dans Zoho, Formulaires Web → « Site web Mediavote — prise de contact » → détails : remplacer l'URL de
-redirection `https://fdn-ai.github.io/mediavote-site/merci/` par `https://www.media-vote.com/merci/`
+**FAIT le 16/12/2026.** Dans Zoho, Formulaires Web → « Site web Mediavote — prise de contact » →
+détails : l'URL de redirection est passée de `https://fdn-ai.github.io/mediavote-site/merci/` à
+`https://www.media-vote.com/merci/`. Le domaine de production figurait déjà dans les emplacements
+autorisés. Rien d'autre n'a été modifié : ni champ, ni propriétaire, ni notification.
+Reste à faire : **un envoi de test**, avec l'accord de Mediavote (titre « TEST SITE — à supprimer »,
+puis suppression du prospect)
 (le site envoie aussi sa propre adresse de retour, mais Zoho doit la connaître). Les deux domaines sont
 déjà déclarés comme emplacements du formulaire.
 
