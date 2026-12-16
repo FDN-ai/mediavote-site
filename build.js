@@ -211,6 +211,55 @@ function buildRootFiles(urls) {
   if (htaccess) log.ok('.htaccess — redirections 301');
 }
 
+/* --------------------------------------------- Page 404 et redirections */
+
+/* GitHub Pages sert dist/404.html pour toute adresse inconnue. La page passe
+   par le même gabarit que le reste du site : entête, pied et styles communs. */
+function buildErrorPage() {
+  const { page, body } = require('./src/pages/erreur');
+  let html = layout(page, body);
+  if (PROD) html = html.replace(/<div class="prod-note"[\s\S]*?<\/div>\s*(?=<|$)/g, '');
+  html = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
+  if (BASE) html = rebase(html);
+  fs.writeFileSync(path.join(DIST, '404.html'), html, 'utf8');
+  log.ok('404.html — page d\u2019erreur');
+}
+
+/* Anciennes adresses du site awcms (/fr/…). GitHub Pages ne fait pas de 301
+   côté serveur : chaque ancienne adresse reçoit une page de redirection
+   (meta refresh immédiat + rel=canonical), que les moteurs suivent et
+   traitent comme permanente. Jamais indexée, jamais dans le sitemap. */
+function buildRedirects() {
+  const { site } = require('./src/data/site');
+  const list = require('./src/data/redirections');
+  let n = 0;
+  for (const [from, to] of list) {
+    const target = BASE ? BASE + to : to;
+    const abs = site.baseUrl + to;
+    const html = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Page déplacée — Mediavote</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${abs}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>location.replace(${JSON.stringify(target)});</script>
+</head>
+<body>
+<p>Cette page a été déplacée. <a href="${target}">Continuer vers la nouvelle adresse</a>.</p>
+</body>
+</html>
+`;
+    const rel = path.join(from.replace(/^\/|\/$/g, ''), 'index.html');
+    const out = path.join(DIST, rel);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html, 'utf8');
+    n++;
+  }
+  log.ok(`redirections des anciennes adresses — ${n} pages`);
+}
+
 /* -------------------------------------------------------------------- Build */
 
 function build() {
@@ -262,6 +311,8 @@ function build() {
 
   buildAssets();
   buildRootFiles(written);
+  buildErrorPage();
+  buildRedirects();
 
   /* --- Vérification des liens internes --- */
   const builtUrls = new Set(written.map((w) => w.url));
