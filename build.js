@@ -171,6 +171,23 @@ function buildAssets() {
 
 /* ---------------------------------------------------------- Fichiers racine */
 
+/* Date de dernière modification servie dans le sitemap.
+   Un article porte sa propre date de publication ; les pages fixes portent la
+   date de contenu déclarée dans site.js. Surtout pas la date du jour : un
+   `lastmod` qui change à chaque construction annonce à Google que tout le site
+   a été modifié, et il finit par ne plus en tenir compte du tout. */
+function lastmodFor(url) {
+  const { site } = require('./src/data/site');
+  const m = url.match(/^\/actualites\/(.+)\/$/);
+  if (m) {
+    try {
+      const art = require('./src/articles').readArticles().find((a) => a.slug === m[1]);
+      if (art && art.date) return art.date;
+    } catch (e) {}
+  }
+  return site.contentUpdated || new Date().toISOString().slice(0, 10);
+}
+
 function buildRootFiles(urls) {
   const { site } = require('./src/data/site');
 
@@ -182,7 +199,7 @@ function buildRootFiles(urls) {
       .map(
         (u) =>
           `  <url>\n    <loc>${site.baseUrl}${u.url}</loc>\n` +
-          `    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n` +
+          `    <lastmod>${lastmodFor(u.url)}</lastmod>\n` +
           `    <priority>${u.url === '/' ? '1.0' : u.priority === 'P0' ? '0.8' : '0.6'}</priority>\n  </url>`
       )
       .join('\n') +
@@ -194,7 +211,28 @@ function buildRootFiles(urls) {
     fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap, 'utf8');
     fs.writeFileSync(
       path.join(DIST, 'robots.txt'),
-      `# ${site.name}\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /merci/\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`,
+      [
+        `# ${site.name} — ${site.baseUrl}`,
+        '',
+        '# Moteurs de recherche et assistants : lecture autorisée.',
+        '# /admin/ est le back-office éditorial, /merci/ une page de confirmation',
+        '# sans contenu propre : ni l\'un ni l\'autre n\'a sa place dans un index.',
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin/',
+        'Disallow: /merci/',
+        '',
+        '# Robots des assistants conversationnels. Explicitement autorisés :',
+        '# Mediavote veut être lisible et citable dans leurs réponses.',
+        ...['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User',
+            'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended',
+            'Applebot-Extended', 'Bingbot', 'CCBot', 'Meta-ExternalAgent',
+            'cohere-ai', 'Amazonbot', 'MistralAI-User'
+        ].flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /admin/', 'Disallow: /merci/', '']),
+        `Sitemap: ${site.baseUrl}/sitemap.xml`,
+        `Sitemap: ${site.baseUrl}/feed.xml`,
+        ''
+      ].join('\n'),
       'utf8'
     );
   }
@@ -305,7 +343,7 @@ function build() {
     if (BASE) html = rebase(html);
 
     const rel = write(page.url, html);
-    written.push({ url: page.url, priority: page.priority, noindex: page.noindex, size: Buffer.byteLength(html) });
+    written.push({ url: page.url, priority: page.priority, noindex: page.noindex, size: Buffer.byteLength(html), title: page.title, description: page.description });
     log.ok(`${page.url.padEnd(52)} ${(Buffer.byteLength(html) / 1024).toFixed(1)} Ko`);
   });
 

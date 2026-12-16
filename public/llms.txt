@@ -7,11 +7,11 @@ Site : https://www.media-vote.com · Téléphone : 01 85 09 27 45 · E-mail : co
 ## Solutions par type de scrutin
 - [Assemblées générales](https://www.media-vote.com/solutions/vote-electronique-assemblee-generale/) : émargement électronique, quorum en temps réel, pouvoirs et mandats, résolutions, procès-verbaux
 - [Conseils d'administration](https://www.media-vote.com/solutions/vote-conseil-administration/) : délibérations en séance ou en consultation écrite, vote secret, pondération
-- [Élections CSE](https://www.media-vote.com/solutions/elections-cse/) : protocole préélectoral, collèges, dépouillement par clés chiffrées, CERFA, second tour — sur ProVote® uniquement
+- [Élections CSE](https://www.media-vote.com/solutions/elections-cse/) : protocole préélectoral, collèges, dépouillement par clefs chiffrées, CERFA, second tour — sur ProVote® uniquement
 - [Consultations et référendums](https://www.media-vote.com/solutions/consultations-referendums/)
 
 ## Deux solutions de vote
-- [ProVote®, vote en ligne](https://www.media-vote.com/provote/) : sur ordinateur, tablette ou smartphone, sans installation ; en séance, à distance ou en hybride. Certification NF Logiciel — Protection des données personnelles (NF 552) obtenue en 2022 auprès d'AFNOR Certification
+- [ProVote®, vote en ligne](https://www.media-vote.com/provote/) : sur ordinateur, tablette ou smartphone, sans installation ; en séance, à distance ou en hybride. Certification NF Logiciel — Protection des données personnelles (NF 552) délivrée par AFNOR Certification
 - [Boîtiers de vote HF](https://www.media-vote.com/modes-de-vote/vote-par-boitier/) : vote en salle par radio, sans dépendance à Internet, résultats affichés dès la clôture de chaque vote
 - [Comparatif ProVote® / boîtiers](https://www.media-vote.com/modes-de-vote/)
 

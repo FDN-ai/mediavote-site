@@ -27,6 +27,12 @@ const site = {
      `--noindex`) : ni le travail en local ni l'aperçu ne comptent de visites.
      Vider cette chaîne suffit à retirer complètement le suivi du site.
      Voir docs/SUIVI.md */
+  /* Date de dernière modification réelle du contenu des pages fixes, servie
+     dans le sitemap. À bumper quand le contenu change vraiment — surtout pas
+     à chaque construction : un `lastmod` qui bouge sans raison finit par être
+     ignoré par Google. Les articles, eux, portent leur propre date. */
+  contentUpdated: '2026-12-16',
+
   gtmId: 'GTM-PKKQPMP5',
 
   /* Balises de vérification Google Search Console, reprises de l'ancien site.

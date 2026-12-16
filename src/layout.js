@@ -241,6 +241,8 @@ ${verificationMeta()}${trackingHead()}
   <meta property="og:image:height" content="630">
   <meta name="author" content="${site.name}">
 
+  <link rel="alternate" type="application/rss+xml" title="Actualités Mediavote" href="/feed.xml">
+
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
