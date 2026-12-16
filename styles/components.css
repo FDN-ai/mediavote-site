@@ -748,3 +748,19 @@ html:not(.js) .mv-loader { display: none; }
 .mv-loader__mark svg { width: 1.75rem; height: 1.75rem; }
 .mv-loader__track { width: 10rem; height: 1px; border-radius: var(--mv-radius-full); background: rgba(255,255,255,.2); overflow: hidden; }
 .mv-loader__fill { height: 100%; width: 100%; background: var(--mv-white); transform: scaleX(0); transform-origin: left; }
+
+/* Bouton présenté comme un lien — retrait du consentement aux cookies.
+   Doit rester un <button> : l'action est un changement d'état, pas une
+   navigation, et un lecteur d'écran doit l'annoncer comme tel. */
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--mv-color-link, #0a47a8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration-thickness: 2px; }
+.link-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }

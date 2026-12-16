@@ -671,8 +671,11 @@ const confidentialite = legalPage({
   body: `
     <h2>Ce que ce site collecte</h2>
     <p>Ce site est un site vitrine. Il ne comporte ni espace client, ni compte utilisateur, ni paiement en ligne. Les seules données collectées sont celles que vous saisissez volontairement dans les formulaires de contact et de demande de démonstration.</p>
-    <h2 style="margin-top:var(--mv-space-10)">Cookies</h2>
-    <p>Ce site ne dépose <strong>aucun cookie</strong> de mesure d’audience ni de traçage. C’est pourquoi aucun bandeau de consentement ne vous est présenté.</p>
+    <h2 style="margin-top:var(--mv-space-10)">Cookies et mesure d’audience</h2>
+    <p><strong>Aucun cookie de mesure ni de publicité n’est déposé tant que vous n’y avez pas consenti.</strong> Le refus est le réglage appliqué par défaut, dès l’ouverture de la page et avant tout chargement. Un bandeau vous permet d’accepter ou de refuser, les deux choix étant présentés à égalité.</p>
+    <p>Si vous acceptez, ce site utilise <strong>Google Tag Manager</strong>, qui déclenche <strong>Google Analytics 4</strong> pour la mesure d’audience et les balises de conversion <strong>Google Ads</strong> pour évaluer nos campagnes. Ces outils déposent alors des cookies et transmettent des données à Google LLC. Votre choix leur est communiqué selon la norme <em>Consent Mode V2</em>.</p>
+    <p>Si vous refusez, aucun cookie n’est écrit ni lu, et aucun identifiant publicitaire n’est transmis. Des mesures anonymes et sans cookie, qui ne permettent pas de vous reconnaître, peuvent néanmoins être envoyées à Google pour estimer la fréquentation globale.</p>
+    <p>Votre choix est conservé dans votre navigateur, sur votre seul appareil. Vous pouvez en changer à tout moment : <button class="link-btn" type="button" data-cookie-reset>revenir sur mon choix de cookies</button>.</p>
     <h2 style="margin-top:var(--mv-space-10)">Vos droits</h2>
     <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition sur les données vous concernant. Pour l’exercer, écrivez à <a href="mailto:${site.email}">${site.email}</a>.</p>
     ${C.prodNote(`<p><strong>À compléter avant mise en production (Q-B5).</strong> Restent à confirmer :

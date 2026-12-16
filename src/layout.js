@@ -140,7 +140,7 @@ function cookieBanner() {
     <p>Nous respectons vos choix. Autorisez-vous l’utilisation de cookies facultatifs pour nous aider à
       comprendre la fréquentation de notre site et à améliorer nos services&nbsp;?</p>
     <div class="cookie__actions">
-      <button class="btn btn--primary" type="button" data-cookie-choice="accept">J’accepte</button>
+      <button class="btn btn--secondary" type="button" data-cookie-choice="accept">J’accepte</button>
       <button class="btn btn--secondary" type="button" data-cookie-choice="refuse">Je refuse</button>
     </div>
     <a class="cookie__more" href="/politique-confidentialite/">Politique de confidentialité</a>
@@ -157,6 +157,62 @@ function withBreadcrumb(page, body) {
   return { body: body.slice(0, at) + `\n    <div class="hero__crumb">${crumb}</div>` + body.slice(at), outside: '' };
 }
 
+/* ==========================================================================
+   Suivi : consentement (Consent Mode V2) puis Google Tag Manager
+   --------------------------------------------------------------------------
+   Chargé uniquement par la construction de production. L'ordre est impératif :
+   le refus par défaut doit partir AVANT que le conteneur ne se charge, sinon
+   la toute première mesure échappe au consentement.
+   Le choix de la personne est relu dès l'entête pour qu'un visiteur qui a déjà
+   accepté ne reparte pas d'un refus à chaque page.
+   ========================================================================== */
+const TRACKING_ON = process.argv.includes('--prod') && !process.argv.includes('--noindex');
+
+function verificationMeta() {
+  const codes = site.googleSiteVerification || [];
+  return codes.map((c) => `  <meta name="google-site-verification" content="${esc(c)}">`).join('\n');
+}
+
+function trackingHead() {
+  if (!TRACKING_ON || !site.gtmId) return '';
+  return `
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('mv-cookies') === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+        functionality_storage: 'granted',
+        personalization_storage: 'granted'
+      });
+    }
+  } catch (e) {}
+  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');</script>`;
+}
+
+function trackingNoscript() {
+  if (!TRACKING_ON || !site.gtmId) return '';
+  return `
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${site.gtmId}"
+    height="0" width="0" style="display:none;visibility:hidden"
+    title="Google Tag Manager"></iframe></noscript>`;
+}
+
 function layout(page, rawBody) {
   const { body, outside } = withBreadcrumb(page, withTrust(page, rawBody));
   const canonical = site.baseUrl + page.url;
@@ -167,6 +223,7 @@ function layout(page, rawBody) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+${verificationMeta()}${trackingHead()}
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}">
   <link rel="canonical" href="${canonical}">
@@ -197,7 +254,7 @@ ${page.heroImage ? `
 
   ${jsonLd(page)}
 </head>
-<body>
+<body>${trackingNoscript()}
   <a class="skip-link" href="#main">Aller au contenu principal</a>
 
 ${page.loader === false ? '' : loaderMarkup()}

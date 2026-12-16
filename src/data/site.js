@@ -18,6 +18,23 @@ const site = {
      l'horodatage protègent les formulaires. Renseigner la clé de site
      fournie par Cloudflare pour afficher le contrôle — voir docs/FORMULAIRES.md */
   turnstileSiteKey: '',
+
+  /* ---- Mesure d'audience et publicité -------------------------------------
+     Un seul conteneur Google Tag Manager, repris de l'ancien site. Il pilote
+     Google Analytics 4 et les conversions Google Ads : tout se règle dans
+     l'interface GTM, ne rien ajouter d'autre ici.
+     Chargé uniquement par la construction de production (`--prod` sans
+     `--noindex`) : ni le travail en local ni l'aperçu ne comptent de visites.
+     Vider cette chaîne suffit à retirer complètement le suivi du site.
+     Voir docs/SUIVI.md */
+  gtmId: 'GTM-PKKQPMP5',
+
+  /* Balises de vérification Google Search Console, reprises de l'ancien site.
+     Elles ne déposent rien et ne dépendent pas du consentement. */
+  googleSiteVerification: [
+    'woMydvuzEhAGC5AS_aWzWVasXVRD7-nh9LcGyHuNHOs',
+    'JjB41ypcw_l3EUru848xOFlMcWN2rKspJxUWPshnuiI'
+  ],
   social: [
     // Liens réels uniquement. Facebook figure sur le site actuel mais reste
     // à confirmer comme actif — voir NAVIGATION.md §7.

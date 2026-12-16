@@ -951,18 +951,55 @@ if (cookieBox) {
   const KEY = 'mv-cookies';
   let choice = null;
   try { choice = localStorage.getItem(KEY); } catch {}
-  const announce = v => document.dispatchEvent(new CustomEvent('mv:consent', { detail: { analytics: v === 'accept' } }));
+
+  /* Consent Mode V2. Le refus par défaut est déjà poussé dans l'entête de la
+     page, avant le chargement du conteneur : ici on ne transmet qu'un choix
+     ou un changement d'avis. */
+  const updateConsent = granted => {
+    const v = granted ? 'granted' : 'denied';
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: v,
+        ad_user_data: v,
+        ad_personalization: v,
+        analytics_storage: v,
+        functionality_storage: v,
+        personalization_storage: v
+      });
+    }
+  };
+
+  const announce = v => {
+    updateConsent(v === 'accept');
+    document.dispatchEvent(new CustomEvent('mv:consent', { detail: { analytics: v === 'accept' } }));
+  };
+
+  const open = () => { cookieBox.hidden = false; document.body.classList.add('has-cookie'); };
+  const close = () => { cookieBox.hidden = true; document.body.classList.remove('has-cookie'); };
+
+  /* Écoute posée une fois pour toutes : le bandeau peut être rouvert plus tard. */
+  cookieBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-cookie-choice]');
+    if (!b) return;
+    try { localStorage.setItem(KEY, b.dataset.cookieChoice); } catch {}
+    announce(b.dataset.cookieChoice);
+    close();
+  });
+
   if (choice) announce(choice);
-  else {
-    setTimeout(() => { cookieBox.hidden = false; document.body.classList.add('has-cookie'); }, 1200);
-    cookieBox.addEventListener('click', e => {
-      const b = e.target.closest('[data-cookie-choice]');
-      if (!b) return;
-      try { localStorage.setItem(KEY, b.dataset.cookieChoice); } catch {}
-      announce(b.dataset.cookieChoice);
-      cookieBox.hidden = true; document.body.classList.remove('has-cookie');
-    });
-  }
+  else setTimeout(open, 1200);
+
+  /* Retirer son consentement : lien de la politique de confidentialité.
+     Obligation RGPD — le retrait doit être aussi simple que l'accord. */
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-cookie-reset]');
+    if (!r) return;
+    e.preventDefault();
+    try { localStorage.removeItem(KEY); } catch {}
+    updateConsent(false);
+    open();
+    cookieBox.scrollIntoView({ block: 'nearest' });
+  });
 }
 
 /* ==========================================================================
