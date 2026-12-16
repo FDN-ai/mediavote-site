@@ -12,7 +12,7 @@
 > | Zoho → URL de redirection `https://www.media-vote.com/merci/` | ✅ |
 > | OAuth App → Homepage URL `https://www.media-vote.com/` | ✅ |
 > | Page 404 et 163 redirections des anciennes adresses `/fr/…` | ✅ |
-> | Envoi de test du formulaire | ⏳ à faire avec l'accord de Mediavote |
+> | Envoi de test du formulaire | ✅ chaîne validée de bout en bout, prospect de test supprimé |
 > | Search Console : soumettre le sitemap | ⏳ |
 > | Ancien hébergement MW-Concept | ⏳ toujours actif ; réclamer l'export avant toute résiliation |
 >

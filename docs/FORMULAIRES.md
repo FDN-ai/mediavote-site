@@ -41,8 +41,17 @@ Le champ leurre et l'horodatage du site restent actifs en plus ; Turnstile (ci-d
 détails : l'URL de redirection est passée de `https://fdn-ai.github.io/mediavote-site/merci/` à
 `https://www.media-vote.com/merci/`. Le domaine de production figurait déjà dans les emplacements
 autorisés. Rien d'autre n'a été modifié : ni champ, ni propriétaire, ni notification.
-Reste à faire : **un envoi de test**, avec l'accord de Mediavote (titre « TEST SITE — à supprimer »,
-puis suppression du prospect)
+**Envoi de test fait le 16/12/2026**, avec l'accord d'Alexis, depuis `https://www.media-vote.com/contact/`.
+Résultat, chaîne complète validée :
+- le prospect est créé dans Zoho, module Prospects
+- `Origine du Prospect` = **Site Web Mediavote**
+- `Titre de la demande` = **Message depuis la page Contact**
+- `Date de la demande sur le site` correctement renseignée, message intégral dans `Commentaire`
+- redirection vers **`https://www.media-vote.com/merci/`** (le nouveau réglage Zoho fonctionne)
+- le prospect de test a été mis à la corbeille juste après
+
+À noter : le captcha est rempli par un humain. Claude ne complète pas les protections anti-robot ;
+pour un prochain test, il prépare le formulaire et laisse la saisie du code et l'envoi à la personne.
 (le site envoie aussi sa propre adresse de retour, mais Zoho doit la connaître). Les deux domaines sont
 déjà déclarés comme emplacements du formulaire.
 
